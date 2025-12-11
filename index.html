@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pro Note App</title>
+
+  <!-- Fonts and icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/bf520e6492.js" crossorigin="anonymous"></script>
+
+  <!-- Markdown renderer -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <!-- App styles -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Note App</h1>
+      <span class="subtitle">Fast. Persistent. Organized.</span>
+    </div>
+
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search notes, tags, content..." aria-label="Search notes">
+      <select id="filterColor" title="Filter by color">
+        <option value="">All colors</option>
+        <option value="white">White</option>
+        <option value="lightyellow">Yellow</option>
+        <option value="lightblue">Blue</option>
+        <option value="lightgreen">Green</option>
+        <option value="lightpink">Pink</option>
+      </select>
+      <button id="addBtn" class="btn primary">
+        <i class="fas fa-plus"></i> Add Note
+      </button>
+      <button id="exportBtn" class="btn">
+        <i class="fas fa-file-export"></i> Export
+      </button>
+      <label class="btn file-btn">
+        <i class="fas fa-file-import"></i> Import
+        <input id="importFile" type="file" accept="application/json" hidden>
+      </label>
+    </div>
+  </header>
+
+  <main class="container">
+    <aside class="sidebar">
+      <div class="stats">
+        <div><strong id="countAll">0</strong> Notes</div>
+        <div><strong id="countPinned">0</strong> Pinned</div>
+      </div>
+
+      <div class="quick-actions">
+        <button id="clearAll" class="btn danger"><i class="fas fa-trash-alt"></i> Clear All</button>
+      </div>
+
+      <div class="help">
+        <h4>Tips</h4>
+        <ul>
+          <li>Use Markdown in notes. Toggle preview with the eye icon.</li>
+          <li>Pin important notes to keep them on top.</li>
+          <li>Tags help filter and find notes quickly.</li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="notes-area" id="main">
+      <!-- Notes will be injected here -->
+    </section>
+  </main>
+
+  <template id="note-template">
+    <article class="note" draggable="true">
+      <header class="note-head">
+        <div class="left">
+          <button class="pin" title="Pin note"><i class="fas fa-thumbtack"></i></button>
+          <input class="title" placeholder="Title" maxlength="80" />
+        </div>
+        <div class="right">
+          <select class="color">
+            <option value="white">White</option>
+            <option value="lightyellow">Yellow</option>
+            <option value="lightblue">Blue</option>
+            <option value="lightgreen">Green</option>
+            <option value="lightpink">Pink</option>
+          </select>
+          <button class="preview" title="Toggle preview"><i class="fas fa-eye"></i></button>
+          <button class="delete" title="Delete"><i class="fas fa-trash"></i></button>
+        </div>
+      </header>
+
+      <div class="note-body">
+        <textarea class="content" placeholder="Write a note..."></textarea>
+        <div class="preview-area" hidden></div>
+      </div>
+
+      <footer class="note-foot">
+        <input class="tags" placeholder="Add tags separated by commas" />
+        <div class="meta">
+          <small class="timestamp"></small>
+          <button class="copy" title="Copy note"><i class="fas fa-copy"></i></button>
+        </div>
+      </footer>
+    </article>
+  </template>
+
+  <script src="./script.js"></script>
+</body>
+</html>
